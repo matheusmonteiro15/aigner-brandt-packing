@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Aigner-Brandt Packing Theorem (BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of the Aigner-Brandt theorem (1993) proving
+    the maximum-degree-two case of the Bollobas-Eldridge-Catlin packing conjecture, matching
+    verbatim BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two
+    from google-deepmind/formal-conjectures. Proved via a complete self-contained formalization
+    of Fan and Kierstead's Hamiltonian Square-Path Theorem (1996) together with folded
+    distance-<=2 embeddings of maximum-degree-<=2 graphs into P_n^2 and matching augmentation
+    for the Delta(G_1) = 1 case.
+  authors:
+    - "Matheus Cavalcante Monteiro"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matheus Cavalcante Monteiro"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C45", "05C70"]
+
+sources:
+  - title: "Embedding arbitrary graphs of maximum degree two"
+    authors:
+      - "Martin Aigner"
+      - "Stephan Brandt"
+    type: "paper"
+    location: "J. London Math. Soc. (2) 48 (1993), 39-51"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original proof that every graph H of maximum degree at most 2 packs with every graph G
+      satisfying (Delta(H) + 1) * (Delta(G) + 1) <= n + 1.
+  - title: "Hamiltonian Square-Paths"
+    authors:
+      - "Genghua Fan"
+      - "H. A. Kierstead"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 67 (1996), 167-182"
+    relationship: "closely-follows"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Self-contained proof that every n-vertex graph G with 3 * delta(G) + 1 >= 2 * n contains
+      a Hamiltonian square-path P_n^2, which immediately embeds every graph of maximum degree <= 2.
+  - title: "formal-conjectures: FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Verbatim source (Apache-2.0) of BollobasEldridgeCatlinConjecture.Packs and
+      BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two
+      and Packs verbatim from formal-conjectures and supplies a complete sorry-free Lean 4 / Mathlib proof.
+
+status:
+  scope: >-
+    Proves BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two
+    in full for all finite simple graphs, along with Fan and Kierstead's Hamiltonian Square-Path
+    Theorem (3 * delta(G) + 1 >= 2 * n implies P_n^2 <= G). Does not resolve the general
+    Bollobas-Eldridge-Catlin conjecture for Delta(G_1) >= 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI agent formalized Fan and Kierstead's Hamiltonian Square-Path Theorem (Lemmas 1-11
+        and Section 3), the folded P_n^2 embedding for Delta <= 2 graphs, and the Delta = 1
+        matching packing in Lean 4 / Mathlib, and verified compilation, axioms, metadata
+        schema, and 3-kernel Comparator checks locally.
+      cost:
+        wall_time: "under 3 hours (2026-12-25)"
+        spend_usd: "subscription-based"
+        hardware: "local machine (WSL2 Ubuntu 24.04)"
+      prompting_notes: >-
+        Human maintainer selected Paper/BollobasEldridgeCatlinConjecture.lean (maxDegree_le_two
+        variant) from formal-conjectures, provided reference PDFs (Fan-Kierstead 1996 and
+        Aigner-Brandt 1993), and reviewed the standalone Palomar repository before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author selected the problem, supplied reference papers, reviewed the packaged
+    repository, and controls publication; the AI agent formalized the Lean 4 proof and ran
+    local build, metadata, and 3-kernel Comparator checks.
+
+fidelity:
+  divergences: >-
+    None known. The theorem statement and Packs definition in Challenge.lean are copied verbatim
+    from google-deepmind/formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanically verified in Lean 4 against Mathlib (zero sorry, only standard axioms propext,
+    Classical.choice, Quot.sound) and checked via lake comparator (Lean, NanoDa, con-ron).
+
+alignment:
+  namespace: "BollobasEldridgeCatlinConjecture"
+  statements:
+    - source: "Aigner-Brandt (1993); Fan-Kierstead (1996); formal-conjectures Paper/BollobasEldridgeCatlinConjecture.lean"
+      lean: "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match with formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the formalized statement;
+  PalomarRegistry/PalomarTemplate for the repository template and verification checks.
